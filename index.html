@@ -348,8 +348,9 @@ h3{transition:color .25s}
   return typeof u==='string' &&
     (u.indexOf('/_blob/')===0 ||
      u.indexOf('https://')===0 ||
-     u.indexOf('assets/')===0);
-  }
+     u.indexOf('assets/')===0 ||
+     u.indexOf('lenovo-')===0);
+}
   function parseOpts(t){return(t||'').split('\n').map(function(l){var i=l.indexOf(':');if(i<1)return null;var ch=l.slice(i+1).split(',').map(function(c){var p=c.split('='),n=p[0].trim();return n?{n:n,a:parseInt((p[1]||'0').replace(/\D/g,''),10)||0}:null}).filter(Boolean);return ch.length?{label:l.slice(0,i).trim(),ch:ch}:null}).filter(Boolean)}
   function applyContact(){
     var c=DATA.contact,dg=(c.phone||'').replace(/\D/g,'');
