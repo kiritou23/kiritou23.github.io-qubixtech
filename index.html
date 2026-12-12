@@ -358,7 +358,12 @@ h3{transition:color .25s}
   DATA.contact=DATA.contact||{};
   function h(t,a,k){var e=document.createElement(t);if(a)for(var n in a){if(n==='text')e.textContent=a[n];else if(n==='on')for(var v in a.on)e.addEventListener(v,a.on[v]);else e.setAttribute(n,a[n])}(k||[]).forEach(function(c){if(c)e.appendChild(typeof c==='string'?document.createTextNode(c):c)});return e}
   function money(n){return Number(n||0).toLocaleString('fr-FR')+' '+(DATA.currency||'DA')}
-  function okImg(u){return typeof u==='string'&&(u.indexOf('/_blob/')===0||u.indexOf('https://')===0)}
+  function okImg(u){
+  return typeof u === 'string' &&
+    (u.startsWith('assets/') ||
+     u.startsWith('https://') ||
+     u.startsWith('http://'));
+  }
   function parseOpts(t){return(t||'').split('\n').map(function(l){var i=l.indexOf(':');if(i<1)return null;var ch=l.slice(i+1).split(',').map(function(c){var p=c.split('='),n=p[0].trim();return n?{n:n,a:parseInt((p[1]||'0').replace(/\D/g,''),10)||0}:null}).filter(Boolean);return ch.length?{label:l.slice(0,i).trim(),ch:ch}:null}).filter(Boolean)}
   function applyContact(){
     var c=DATA.contact,dg=(c.phone||'').replace(/\D/g,'');
